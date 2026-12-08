@@ -1,0 +1,4 @@
+rubiks-cube-3d/
+├── index.html
+├── style.css
+└── script.js

@@ -1,0 +1,343 @@
+/* --- Styles Globaux --- */
+:root {
+  --bg-color: #0a0a1a;
+  --primary-color: #00f0ff;
+  --secondary-color: #ff00e0;
+  --tertiary-color: #ffffff;
+  --text-color: #e0e0e0;
+  --panel-bg: rgba(20, 20, 40, 0.7);
+  --panel-border: rgba(0, 240, 255, 0.3);
+  --glow-color: rgba(0, 240, 255, 0.8);
+  --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: radial-gradient(
+    circle at 50% 50%,
+    #1a1a3a 0%,
+    var(--bg-color) 70%
+  );
+  color: var(--text-color);
+  overflow: hidden; /* Empêche le défilement */
+  width: 100vw;
+  height: 100vh;
+  touch-action: none; /* Désactive les gestes par défaut sur mobile */
+}
+
+#game-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* --- Interface Utilisateur --- */
+#ui-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Permet de cliquer à travers l'UI vers le canvas */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  padding-top: 10px;
+}
+
+/* En-tête */
+.game-header {
+  text-align: center;
+  pointer-events: none;
+  margin-bottom: 10px;
+}
+
+.game-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px var(--glow-color);
+  margin-bottom: 5px;
+}
+
+.game-header p {
+  font-size: 1rem;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* Panneau de statistiques */
+.stats-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  pointer-events: auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 15px;
+  padding: 15px 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Indicateur de progression */
+.progress-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  pointer-events: auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 15px;
+  padding: 10px 20px;
+  backdrop-filter: blur(10px);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.progress-container label {
+  font-size: 0.8rem;
+  color: #aaa;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.progress-bar-bg {
+  flex-grow: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  border-radius: 5px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px var(--primary-color);
+}
+
+#progress-text {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Panneau de commandes */
+.controls-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: auto;
+  margin-top: auto;
+  padding-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0055ff, var(--primary-color));
+  color: #000;
+  border: 1px solid var(--primary-color);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow:
+    0 0 20px var(--glow-color),
+    0 0 40px rgba(0, 240, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #aa00ff, var(--secondary-color));
+  color: #fff;
+  border: 1px solid var(--secondary-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  box-shadow:
+    0 0 20px rgba(255, 0, 224, 0.8),
+    0 0 40px rgba(255, 0, 224, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-tertiary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.btn-tertiary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Panneau d'aide */
+.help-panel {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 15px;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  font-size: 0.8rem;
+  max-width: 250px;
+}
+
+.help-panel h3 {
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.key-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.key {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: bold;
+  color: var(--primary-color);
+  font-size: 0.75rem;
+}
+
+.desc {
+  color: #aaa;
+  font-size: 0.75rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .game-header h1 {
+    font-size: 1.8rem;
+  }
+  .game-header p {
+    font-size: 0.8rem;
+  }
+  .stats-panel {
+    padding: 10px;
+    gap: 10px;
+  }
+  .stat-value {
+    font-size: 1.1rem;
+  }
+  .btn {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+  }
+  .help-panel {
+    display: none; /* Cache l'aide sur mobile pour gagner de la place */
+  }
+  #ui-container {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .controls-panel {
+    gap: 5px;
+  }
+  .btn {
+    flex: 1 1 calc(50% - 5px); /* Deux boutons par ligne */
+    padding: 10px 5px;
+    font-size: 0.75rem;
+  }
+}

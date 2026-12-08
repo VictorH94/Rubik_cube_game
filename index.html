@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Rubik's Cube 3D Interactif</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Importation de Three.js et des modules complémentaires -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Conteneur principal pour le rendu 3D -->
+    <div id="game-container"></div>
+
+    <!-- Interface utilisateur (UI) -->
+    <div id="ui-container">
+      <!-- En-tête -->
+      <header class="game-header">
+        <h1>RUBIK’S CUBE 3D</h1>
+        <p>« Relève le défi et résous le cube ! »</p>
+      </header>
+
+      <!-- Panneau de statistiques -->
+      <div class="stats-panel">
+        <div class="stat-item">
+          <span class="stat-label">Temps</span>
+          <span id="timer" class="stat-value">00:00.00</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Mouvements</span>
+          <span id="move-counter" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Meilleur temps</span>
+          <span id="best-time" class="stat-value">--:--.--</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Parties jouées</span>
+          <span id="games-played" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Cubes résolus</span>
+          <span id="cubes-solved" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <!-- Indicateur de progression -->
+      <div class="progress-container">
+        <label for="progress-bar">Progression</label>
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar-fill"></div>
+        </div>
+        <span id="progress-text">0%</span>
+      </div>
+
+      <!-- Panneau de commandes -->
+      <div class="controls-panel">
+        <button id="btn-scramble" class="btn btn-primary">MÉLANGER</button>
+        <button id="btn-solve" class="btn btn-secondary">RÉSOUDRE</button>
+        <button id="btn-reset" class="btn btn-tertiary">RECOMMENCER</button>
+        <button id="btn-undo" class="btn btn-tertiary">ANNULER</button>
+        <button id="btn-pause" class="btn btn-tertiary">PAUSE</button>
+        <button id="btn-new-game" class="btn btn-primary">
+          NOUVELLE PARTIE
+        </button>
+      </div>
+
+      <!-- Aide aux commandes clavier -->
+      <div class="help-panel">
+        <h3>Commandes Clavier</h3>
+        <div class="key-group">
+          <span class="key">U</span> <span class="key">D</span>
+          <span class="key">R</span> <span class="key">L</span>
+          <span class="key">F</span> <span class="key">B</span>
+          <span class="desc">: Tourner les faces</span>
+        </div>
+        <div class="key-group">
+          <span class="key">Shift</span>
+          <span class="desc">+ Touche : Tourner dans le sens inverse</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script principal -->
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
